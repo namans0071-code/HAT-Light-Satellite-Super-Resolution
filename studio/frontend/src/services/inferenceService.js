@@ -1,9 +1,12 @@
 /**
- * Real Multi-Format Model Inference API Client
- * Connects directly to the CPU-capable FastAPI backend.
+ * Multi-Format Model Inference API Client
+ * Connects directly to the FastAPI backend.
  */
 
-const API_BASE_URL = typeof window !== 'undefined' && window.location && window.location.origin ? window.location.origin : 'http://127.0.0.1:8000';
+const API_BASE_URL =
+  typeof window !== 'undefined' && window.location && window.location.origin
+    ? window.location.origin
+    : 'http://127.0.0.1:8000';
 
 export const inferenceService = {
   async checkHealth() {
@@ -20,9 +23,10 @@ export const inferenceService = {
       connected: false,
       data: {
         status: 'offline',
-        device: 'CPU (Waiting for backend)',
-        hardwareNotice: 'Run python app.py'
-      }
+        device: 'offline',
+        device_name: 'Backend Offline',
+        hardwareNotice: 'Run python app.py',
+      },
     };
   },
 
@@ -43,23 +47,18 @@ export const inferenceService = {
     return { total: 0, categories: {}, patches: [] };
   },
 
-  async runInference({
-    patchPath = '',
-    inputMode = 'curated',
-    scale = 4.0,
-    colorMode = 'rgb'
-  }) {
+  async runInference({ patchPath = '', scale = 4.0, colorMode = 'rgb' }) {
     const res = await fetch(`${API_BASE_URL}/api/infer`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         patch_path: patchPath,
-        scale: 4.0,
-        color_mode: colorMode
-      })
+        scale,
+        color_mode: colorMode,
+      }),
     });
     if (!res.ok) {
-      throw new Error(`Inference request failed: ${res.statusText}`);
+      throw new Error(`Inference request failed (${res.status}): ${res.statusText}`);
     }
     return await res.json();
   },
@@ -67,15 +66,15 @@ export const inferenceService = {
   async uploadAndInfer(file, scale = 4.0, colorMode = 'rgb') {
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('scale', '4.0');
+    formData.append('scale', String(scale));
     formData.append('color_mode', colorMode);
 
     const res = await fetch(`${API_BASE_URL}/api/infer/upload`, {
       method: 'POST',
-      body: formData
+      body: formData,
     });
     if (!res.ok) {
-      throw new Error(`Upload inference failed: ${res.statusText}`);
+      throw new Error(`Upload inference failed (${res.status}): ${res.statusText}`);
     }
     return await res.json();
   },
@@ -85,13 +84,22 @@ export const inferenceService = {
     format = 'tif',
     scale = 4.0,
     bitDepth = '16-bit',
-    exportPath = './exports'
+    exportPath = './exports',
   }) {
     const res = await fetch(`${API_BASE_URL}/api/export`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ filename, format, scale, bitDepth, exportPath })
+      body: JSON.stringify({
+        filename,
+        format,
+        scale,
+        bit_depth: bitDepth,
+        export_path: exportPath,
+      }),
     });
+    if (!res.ok) {
+      throw new Error(`Export failed (${res.status}): ${res.statusText}`);
+    }
     return await res.json();
-  }
+  },
 };

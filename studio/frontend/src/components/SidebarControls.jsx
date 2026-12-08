@@ -1,20 +1,23 @@
-import React, { useState, useMemo } from 'react';
-import { 
-  Sliders, 
-  Grid, 
-  Sparkles, 
-  Zap, 
-  Cpu, 
-  Layers, 
-  Database, 
-  UploadCloud, 
-  Check, 
+import React from 'react';
+import {
+  Database,
+  UploadCloud,
   Search,
-  Filter,
+  Check,
+  Zap,
   Loader2,
-  RefreshCw,
-  Eye
+  Sparkles,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
 import MultiFormatDropzone from './MultiFormatDropzone.jsx';
 
 export default function SidebarControls({
@@ -36,149 +39,203 @@ export default function SidebarControls({
   setColorMode,
   onRunInference,
   isInferring,
-  isLoadingPatches
+  isLoadingPatches,
 }) {
+  const totalCount = Object.values(categories).reduce((acc, v) => acc + v, 0) || patches.length;
+
   const categoryList = [
-    { id: 'all', label: 'All', count: 799 },
-    { id: 'military', label: 'Military', count: categories.military || 208 },
-    { id: 'airport', label: 'Airport', count: categories.airport || 180 },
-    { id: 'city', label: 'City', count: categories.city || 126 },
-    { id: 'vegetation', label: 'Vegetation', count: categories.vegetation || 120 },
-    { id: 'water', label: 'Water', count: categories.water || 105 },
-    { id: 'mountain', label: 'Mountain', count: categories.mountain || 60 },
+    { id: 'all', label: 'All', count: totalCount },
+    { id: 'military', label: 'Military', count: categories.military || 0 },
+    { id: 'airport', label: 'Airport', count: categories.airport || 0 },
+    { id: 'city', label: 'City', count: categories.city || 0 },
+    { id: 'vegetation', label: 'Vegetation', count: categories.vegetation || 0 },
+    { id: 'water', label: 'Water', count: categories.water || 0 },
+    { id: 'mountain', label: 'Mountain', count: categories.mountain || 0 },
   ];
 
+  const currentIdx = patches.findIndex(
+    (p) => p.id === selectedSampleId || p.stem === selectedSampleId
+  );
+
+  const stepPatch = (delta) => {
+    if (!patches.length) return;
+    const base = currentIdx >= 0 ? currentIdx : 0;
+    const nextIdx = (base + delta + patches.length) % patches.length;
+    setSelectedSampleId(patches[nextIdx].id);
+  };
+
   return (
-    <aside className="w-88 w-[350px] border-r border-[#232529] bg-[#0f1011] flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden">
-      {/* Top Tab Switcher: Test Dataset vs Multi-Format Dropzone */}
-      <div className="p-3 border-b border-[#232529] bg-[#141517]/50">
-        <div className="grid grid-cols-2 p-0.5 rounded-lg bg-[#141517] border border-[#232529]">
-          <button 
-            onClick={() => setInputMode('curated')}
-            className={`py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 ${
-              inputMode === 'curated'
-                ? 'bg-[#232529] text-white shadow-sm'
-                : 'text-[#8a8f98] hover:text-white'
-            }`}
-          >
-            <Database className="w-3.5 h-3.5 text-[#5e6ad2]" />
-            <span>Test Dataset (799)</span>
-          </button>
-          <button 
-            onClick={() => setInputMode('custom')}
-            className={`py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 ${
-              inputMode === 'custom'
-                ? 'bg-[#232529] text-white shadow-sm'
-                : 'text-[#8a8f98] hover:text-white'
-            }`}
-          >
-            <UploadCloud className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Upload / Custom</span>
-          </button>
-        </div>
+    <aside className="w-[348px] shrink-0 liquid-glass rounded-2xl flex flex-col overflow-hidden">
+      {/* Source Switcher */}
+      <div className="p-3.5 pb-3 border-b border-white/[0.10]">
+        <Tabs value={inputMode} onValueChange={setInputMode} className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="curated">
+              <Database className="w-3.5 h-3.5" />
+              <span>Curated ({totalCount})</span>
+            </TabsTrigger>
+            <TabsTrigger value="custom">
+              <UploadCloud className="w-3.5 h-3.5" />
+              <span>Custom File</span>
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
       </div>
 
-      {/* Scrollable Center Controls */}
-      <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-4">
+      {/* Main Content */}
+      <div className="flex-1 min-h-0 flex flex-col p-3.5 gap-3.5 overflow-hidden">
         {inputMode === 'curated' ? (
-          <div className="flex flex-col gap-2.5">
-            {/* Category Filter Pills */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-mono text-[#8a8f98] flex items-center justify-between">
-                <span className="flex items-center gap-1">
-                  <Filter className="w-3 h-3 text-[#5e6ad2]" />
-                  Biome / Target Filter:
-                </span>
-                <span className="text-emerald-400 font-semibold">{patches.length} Granules</span>
-              </label>
+          <div className="flex flex-col gap-3 min-h-0 flex-1">
+            {/* Biome Filter */}
+            <div className="flex flex-col gap-2 shrink-0">
+              <div className="flex items-center justify-between text-[11px] font-mono">
+                <span className="text-white/75">Biome Filter</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-white/60 tabular-nums">
+                    {patches.length} loaded
+                  </span>
+                  <div className="flex items-center gap-0.5">
+                    <button
+                      type="button"
+                      onClick={() => stepPatch(-1)}
+                      disabled={patches.length === 0}
+                      className="w-5 h-5 rounded-md liquid-well flex items-center justify-center text-white/75 hover:text-white hover:border-white/30 disabled:opacity-35 transition-colors"
+                      title="Previous granule"
+                    >
+                      <ChevronLeft className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepPatch(1)}
+                      disabled={patches.length === 0}
+                      className="w-5 h-5 rounded-md liquid-well flex items-center justify-center text-white/75 hover:text-white hover:border-white/30 disabled:opacity-35 transition-colors"
+                      title="Next granule"
+                    >
+                      <ChevronRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-              <div className="flex flex-wrap gap-1">
-                {categoryList.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-2 py-0.5 rounded text-[10px] font-mono transition-all flex items-center gap-1 ${
-                      selectedCategory === cat.id
-                        ? 'bg-[#5e6ad2] text-white font-semibold shadow-sm'
-                        : 'bg-[#141517] text-[#8a8f98] hover:text-white border border-[#232529]'
-                    }`}
-                  >
-                    <span>{cat.label}</span>
-                    <span className="opacity-70 text-[9px]">({cat.count})</span>
-                  </button>
-                ))}
+              <div className="flex flex-wrap gap-1.5">
+                {categoryList.map((cat) => {
+                  const active = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className={`px-2.5 py-1 rounded-full text-[10px] font-medium transition-all duration-150 flex items-center gap-1 ${
+                        active
+                          ? 'liquid-cta font-semibold'
+                          : 'liquid-well text-white/75 hover:text-white hover:border-white/30'
+                      }`}
+                    >
+                      <span>{cat.label}</span>
+                      <span
+                        className={`tabular-nums text-[9px] ${
+                          active ? 'text-black/70' : 'text-white/50'
+                        }`}
+                      >
+                        {cat.count}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Live Search Input */}
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#8a8f98]" />
-              <input
+            {/* Search Input */}
+            <div className="relative shrink-0">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" />
+              <Input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by ID or granule..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#141517] border border-[#232529] text-xs font-mono text-white placeholder-[#525660] focus:border-[#5e6ad2] outline-none"
+                placeholder="Search granule or patch ID..."
+                className="pl-8 pr-8 font-mono"
               />
-            </div>
-
-            {/* Thumbnail Patch Cards List */}
-            <div className="flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-1">
-              {isLoadingPatches ? (
-                <div className="py-8 flex flex-col items-center justify-center gap-2 text-[#8a8f98]">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#5e6ad2]" />
-                  <span className="text-xs font-mono">Loading real Sentinel-2 patches...</span>
-                </div>
-              ) : patches.length === 0 ? (
-                <div className="py-6 text-center text-xs text-[#8a8f98] font-mono">
-                  No patches found matching query.
-                </div>
-              ) : (
-                patches.map((p) => {
-                  const isSelected = selectedSampleId === p.id || selectedSampleId === p.stem;
-                  return (
-                    <button
-                      key={p.id}
-                      onClick={() => setSelectedSampleId(p.id)}
-                      className={`p-2 rounded-lg border text-left transition-all flex items-center gap-2.5 ${
-                        isSelected
-                          ? 'border-[#5e6ad2] bg-[#5e6ad2]/15 text-white shadow-sm'
-                          : 'border-[#232529] bg-[#141517] text-[#8a8f98] hover:text-white hover:border-[#3e424b]'
-                      }`}
-                    >
-                      {/* Real Thumbnail Preview */}
-                      <div className="w-12 h-12 rounded bg-[#0a0b0d] border border-[#232529] overflow-hidden flex-shrink-0 flex items-center justify-center">
-                        {p.thumbnail ? (
-                          <img src={p.thumbnail} alt={p.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full bg-[#1c1d20] flex items-center justify-center text-[9px] text-[#525660]">NPY</div>
-                        )}
-                      </div>
-
-                      {/* Patch Metadata */}
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-semibold text-white truncate flex items-center justify-between">
-                          <span className="truncate">{p.name}</span>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-[#5e6ad2] flex-shrink-0 ml-1" />}
-                        </div>
-                        <div className="text-[10px] text-[#8a8f98] font-mono truncate">{p.id}</div>
-                        <div className="flex items-center gap-1.5 mt-1">
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-[#1c1d20] text-emerald-400 border border-[#2e3138]">
-                            {p.category}
-                          </span>
-                          <span className="text-[9px] font-mono text-[#62666d]">10m → 2.5m</span>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/55 hover:text-white transition-colors"
+                  title="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
               )}
             </div>
+
+            {/* Patch List */}
+            <ScrollArea className="flex-1 min-h-0 scroll-fade-mask pr-1">
+              <div className="flex flex-col gap-2 pb-3 pr-1">
+                {isLoadingPatches ? (
+                  Array.from({ length: 5 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="p-2.5 rounded-xl liquid-well flex items-center gap-2.5"
+                    >
+                      <Skeleton className="w-11 h-11 rounded-lg shrink-0" />
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-3 w-3/4" />
+                        <Skeleton className="h-2.5 w-1/2" />
+                      </div>
+                    </div>
+                  ))
+                ) : patches.length === 0 ? (
+                  <div className="py-10 text-center text-xs text-white/60 font-mono">
+                    No matching granules found.
+                  </div>
+                ) : (
+                  patches.map((p) => {
+                    const isSelected = selectedSampleId === p.id || selectedSampleId === p.stem;
+                    return (
+                      <button
+                        key={p.id}
+                        onClick={() => setSelectedSampleId(p.id)}
+                        className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center gap-2.5 ${
+                          isSelected
+                            ? 'border-white/55 bg-gradient-to-r from-white/[0.19] via-white/[0.12] to-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_8px_20px_-8px_rgba(0,0,0,0.65)]'
+                            : 'liquid-well hover:bg-white/[0.09] hover:border-white/25'
+                        }`}
+                      >
+                        <div className="w-11 h-11 rounded-lg bg-black/70 border border-white/20 overflow-hidden shrink-0 flex items-center justify-center">
+                          {p.thumbnail ? (
+                            <img src={p.thumbnail} alt={p.name} className="w-full h-full object-cover" />
+                          ) : (
+                            <span className="text-[9px] font-mono text-white/55">NPY</span>
+                          )}
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xs font-medium text-white truncate flex items-center justify-between gap-1">
+                            <span className="truncate">{p.name}</span>
+                            {isSelected && (
+                              <span className="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+                                <Check className="w-2.5 h-2.5 stroke-[2.75]" />
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[10px] text-white/65 font-mono truncate mt-0.5">
+                            {p.id}
+                          </div>
+                          <div className="flex items-center gap-1.5 mt-1">
+                            <Badge variant="outline" className="px-1.5 py-0 text-[9px] font-mono text-white/85">
+                              {p.category}
+                            </Badge>
+                            <span className="text-[9px] font-mono text-white/55">10m → 2.5m</span>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </ScrollArea>
           </div>
         ) : (
-          /* Multi-Format Custom Ingestion Dropzone */
-          <div className="flex flex-col gap-2">
-            <MultiFormatDropzone 
+          <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-1">
+            <MultiFormatDropzone
               customFile={customFile}
               onFileSelected={(file, pathStr) => {
                 if (file) {
@@ -187,94 +244,66 @@ export default function SidebarControls({
                 } else if (pathStr) {
                   setCustomFile(null);
                   setCustomPath(pathStr);
+                } else {
+                  setCustomFile(null);
                 }
               }}
               customPath={customPath}
               setCustomPath={setCustomPath}
               onLoadTrigger={onRunInference}
             />
-            <div className="flex items-start gap-2 p-2.5 rounded-lg bg-[#141517] border border-[#232529] text-[10px] text-[#8a8f98] font-mono leading-relaxed">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <span>Automated sliding-window tiling (128px window, 32px overlap) engages seamlessly whenever custom input exceeds single-pass dimensions.</span>
+
+            <div className="rounded-xl liquid-well p-3 text-[11px] text-white/75 leading-relaxed flex items-start gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
+              <span>
+                Seamless sliding-window tiling (128px window, 32px overlap) engages automatically for large scenes.
+              </span>
             </div>
           </div>
         )}
 
-        {/* Divider */}
-        <div className="border-t border-[#232529]" />
+        <Separator className="shrink-0" />
 
-        {/* Spectral Band Mode: True Color RGB vs NIR Color Infrared */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-mono text-[#8a8f98] flex items-center justify-between">
-            <span>Spectral Composite:</span>
-            <span className="text-violet-400 font-semibold">{colorMode.toUpperCase()}</span>
-          </label>
-          <div className="grid grid-cols-2 p-0.5 rounded-lg bg-[#141517] border border-[#232529]">
-            <button
-              onClick={() => setColorMode('rgb')}
-              className={`py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 ${
-                colorMode === 'rgb'
-                  ? 'bg-[#232529] text-white shadow-sm font-semibold'
-                  : 'text-[#8a8f98] hover:text-white'
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-              <span>RGB True Color</span>
-            </button>
-            <button
-              onClick={() => setColorMode('nir')}
-              className={`py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 ${
-                colorMode === 'nir'
-                  ? 'bg-[#232529] text-violet-300 shadow-sm font-semibold'
-                  : 'text-[#8a8f98] hover:text-white'
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-              <span>NIR False Color</span>
-            </button>
+        {/* Spectral Composite Mode */}
+        <div className="flex flex-col gap-2 shrink-0">
+          <div className="flex items-center justify-between text-[11px] font-mono">
+            <span className="text-white/75">Spectral Composite</span>
+            <span className="text-white font-medium">{colorMode.toUpperCase()}</span>
           </div>
-        </div>
-
-        {/* Super-Resolution Scale (Fixed 4x Benchmark) */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-mono text-[#8a8f98] flex items-center justify-between">
-            <span>Super-Resolution Factor:</span>
-            <span className="text-emerald-400 font-semibold font-mono">4.0× Fixed</span>
-          </label>
-          <div className="py-2 px-3 rounded-lg border border-[#5e6ad2]/40 bg-[#5e6ad2]/10 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#5e6ad2]" />
-              <div className="flex flex-col">
-                <span className="text-xs font-semibold text-white">4× Fixed Scale</span>
-                <span className="text-[10px] text-[#8a8f98] font-mono">Benchmark Calibrated</span>
-              </div>
-            </div>
-            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold">
-              10m → 2.5m GSD
-            </span>
-          </div>
+          <Tabs value={colorMode} onValueChange={setColorMode} className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="rgb">RGB True Color</TabsTrigger>
+              <TabsTrigger value="nir">NIR False Color</TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
       </div>
 
-      {/* Bottom Sticky Action Button */}
-      <div className="p-3 border-t border-[#232529] bg-[#141517]">
-        <button
+      {/* Bottom Scale Strip + Primary CTA */}
+      <div className="p-3.5 pt-3 border-t border-white/[0.10] bg-white/[0.03] flex flex-col gap-2.5 shrink-0">
+        <div className="flex items-center justify-between text-[10px] font-mono text-white/70 px-0.5">
+          <span>HAT-Light · FiLM 4.0×</span>
+          <span className="text-white/90 font-medium">10m → 2.5m GSD</span>
+        </div>
+
+        <Button
           onClick={onRunInference}
           disabled={isInferring}
-          className="w-full py-2.5 rounded-lg bg-[#5e6ad2] hover:bg-[#6e7be0] disabled:bg-[#32343c] text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-linear-glow"
+          size="lg"
+          className="w-full rounded-xl"
         >
           {isInferring ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-white" />
-              <span>Synthesizing HAT-Light SR...</span>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>Synthesizing 4× SR...</span>
             </>
           ) : (
             <>
-              <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
+              <Zap className="w-3.5 h-3.5 fill-current" />
               <span>Run Super-Resolution</span>
             </>
           )}
-        </button>
+        </Button>
       </div>
     </aside>
   );

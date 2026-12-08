@@ -1,92 +1,97 @@
 import React from 'react';
-import { 
-  Layers, 
-  Cpu, 
-  Sparkles, 
-  Zap, 
-  CheckCircle2, 
-  Sliders, 
-  Share2,
-  Terminal
-} from 'lucide-react';
+import { Layers, SlidersHorizontal, Columns2, Flame, ArrowUpRight, Command } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+
+function formatCompactDevice(name = '') {
+  if (!name) return 'Compute Ready';
+  return name
+    .replace(/^NVIDIA\s+GeForce\s+/i, '')
+    .replace(/\s+Laptop\s+GPU$/i, '')
+    .trim();
+}
 
 export default function Header({ backendStatus, onOpenExport, activeMode, setActiveMode }) {
-  const isConnected = backendStatus?.connected;
+  const isConnected = Boolean(backendStatus?.connected);
+  const fullDeviceName =
+    backendStatus?.data?.device_name || (isConnected ? 'Compute Ready' : 'Connecting...');
+  const compactDeviceName = isConnected ? formatCompactDevice(fullDeviceName) : 'Connecting...';
 
   return (
-    <header className="h-14 border-b border-[#232529] bg-[#0f1011]/90 backdrop-blur-md px-4 flex items-center justify-between z-30 sticky top-0">
-      {/* Brand & Title */}
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#5e6ad2] to-[#8b5cf6] flex items-center justify-center shadow-linear-glow">
-          <Layers className="w-4 h-4 text-white" />
-        </div>
-        <div className="flex items-baseline gap-2.5">
-          <span className="font-semibold text-sm tracking-tight text-white flex items-center gap-1.5">
-            HAT-Light
-            <span className="text-xs text-[#8a8f98] font-normal font-mono">v5.0</span>
-          </span>
-          <span className="text-[#3e424b] text-xs">/</span>
-          <span className="text-xs text-[#8a8f98] hidden sm:inline-block">
-            Satellite Super-Resolution Studio
-          </span>
-        </div>
-        
-        {/* Status Pill */}
-        <div className="hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[#232529] bg-[#141517] text-[11px] font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span className="text-[#8a8f98]">Target:</span>
-          <span className="text-emerald-400 font-medium">CPU Float32 (Zero-GPU)</span>
-        </div>
-      </div>
+    <TooltipProvider delayDuration={200}>
+      <header className="h-14 shrink-0 liquid-glass rounded-2xl px-4 flex items-center justify-between gap-3 z-30">
+        {/* Brand Identity */}
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-b from-white/28 to-white/[0.08] border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] flex items-center justify-center shrink-0">
+            <Layers className="w-4 h-4 text-white" />
+          </div>
+          <div className="flex items-baseline gap-2 min-w-0">
+            <span className="font-semibold text-sm tracking-tight text-white-gradient">
+              HAT-Light
+            </span>
+            <span className="text-[11px] font-mono text-white/70">4×</span>
+            <span className="hidden xl:inline-block text-white/25 text-xs">/</span>
+            <span className="hidden xl:inline-block text-xs text-white/75 truncate">
+              Satellite Super-Resolution Studio
+            </span>
+          </div>
 
-      {/* Center View Controls */}
-      <div className="flex items-center p-0.5 rounded-lg border border-[#232529] bg-[#141517]">
-        <button 
-          onClick={() => setActiveMode('slider')}
-          className={`px-3 py-1 text-xs rounded-md transition-all flex items-center gap-1.5 font-medium ${
-            activeMode === 'slider' 
-              ? 'bg-[#232529] text-white shadow-sm' 
-              : 'text-[#8a8f98] hover:text-white'
-          }`}
-        >
-          <Sliders className="w-3.5 h-3.5" />
-          <span>Split Slider</span>
-        </button>
-        <button 
-          onClick={() => setActiveMode('sidebyside')}
-          className={`px-3 py-1 text-xs rounded-md transition-all flex items-center gap-1.5 font-medium ${
-            activeMode === 'sidebyside' 
-              ? 'bg-[#232529] text-white shadow-sm' 
-              : 'text-[#8a8f98] hover:text-white'
-          }`}
-        >
-          <Layers className="w-3.5 h-3.5" />
-          <span>Side-by-Side</span>
-        </button>
-        <button 
-          onClick={() => setActiveMode('diff')}
-          className={`px-3 py-1 text-xs rounded-md transition-all flex items-center gap-1.5 font-medium ${
-            activeMode === 'diff' 
-              ? 'bg-[#232529] text-white shadow-sm' 
-              : 'text-[#8a8f98] hover:text-white'
-          }`}
-        >
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Difference Map</span>
-        </button>
-      </div>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Badge variant="glass" className="hidden md:inline-flex ml-1 py-1 px-2.5 cursor-default">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                    isConnected
+                      ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]'
+                      : 'border border-white/60'
+                  }`}
+                />
+                <span className="font-mono text-[10px] text-white/90 whitespace-nowrap">
+                  {compactDeviceName}
+                </span>
+              </Badge>
+            </TooltipTrigger>
+            <TooltipContent>{fullDeviceName}</TooltipContent>
+          </Tooltip>
+        </div>
 
-      {/* Right Action Tools */}
-      <div className="flex items-center gap-2">
-        <button
-          onClick={onOpenExport}
-          className="px-3 py-1.5 rounded-lg bg-[#5e6ad2] hover:bg-[#6e7be0] text-white text-xs font-medium transition-all flex items-center gap-1.5 shadow-sm hover:shadow-linear-glow"
-        >
-          <Share2 className="w-3.5 h-3.5" />
-          <span>Export SR</span>
-          <kbd className="hidden lg:inline-block ml-1 px-1 py-0.2 text-[9px] bg-white/20 rounded font-mono">⌘E</kbd>
-        </button>
-      </div>
-    </header>
+        {/* Center Liquid Glass Segmented Switcher */}
+        <Tabs value={activeMode} onValueChange={setActiveMode} className="shrink-0">
+          <TabsList>
+            <TabsTrigger value="slider">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Split Slider</span>
+            </TabsTrigger>
+            <TabsTrigger value="sidebyside">
+              <Columns2 className="w-3.5 h-3.5" />
+              <span>Side-by-Side</span>
+            </TabsTrigger>
+            <TabsTrigger value="diff">
+              <Flame className="w-3.5 h-3.5" />
+              <span>Residual Map</span>
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+
+        {/* Right Action */}
+        <div className="flex items-center shrink-0">
+          <Button onClick={onOpenExport} size="sm" className="rounded-full px-3.5 h-8 gap-2">
+            <span>Export</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono leading-none rounded-md bg-black/10 border border-black/10 text-black/80">
+              <Command className="w-2.5 h-2.5" />
+              <span>E</span>
+            </kbd>
+          </Button>
+        </div>
+      </header>
+    </TooltipProvider>
   );
 }

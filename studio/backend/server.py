@@ -110,8 +110,8 @@ def get_or_load_model() -> HATLightSR:
             CHECKPOINT_PATH,
             REPO_ROOT / "weights" / "best_model.pth",
             Path.cwd() / "weights" / "best_model.pth",
-            REPO_ROOT.parent / "First_Personal_Trainer_and_Tester" / "checkpoints" / "v5(HAT-Sat-Pro)" / "best_model.pth",
-            REPO_ROOT.parent / "First_Personal_Trainer_and_Tester" / "checkpoints" / "v4(ResidualSparseAttentionTransformers)" / "best_model.pth",
+            REPO_ROOT.parent / "Archive" / "First_Personal_Trainer_and_Tester" / "checkpoints" / "v5(HAT-Sat-Pro)" / "best_model.pth",
+            REPO_ROOT.parent / "Archive" / "First_Personal_Trainer_and_Tester" / "checkpoints" / "v4(ResidualSparseAttentionTransformers)" / "best_model.pth",
         ]
 
         seen = set()

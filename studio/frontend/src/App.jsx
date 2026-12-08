@@ -1,23 +1,25 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Loader2, Layers } from 'lucide-react';
 import Header from './components/Header.jsx';
 import SidebarControls from './components/SidebarControls.jsx';
 import LinearComparisonSlider from './components/LinearComparisonSlider.jsx';
 import DifferenceHeatmap from './components/DifferenceHeatmap.jsx';
 import ExportModal from './components/ExportModal.jsx';
+import { Badge } from '@/components/ui/badge';
 import { inferenceService } from './services/inferenceService.js';
 
 export default function App() {
   const [activeMode, setActiveMode] = useState('slider'); // 'slider' | 'sidebyside' | 'diff'
   const [inputMode, setInputMode] = useState('curated'); // 'curated' | 'custom'
-  
-  // Real dataset state
+
+  // Dataset state
   const [patches, setPatches] = useState([]);
   const [categories, setCategories] = useState({});
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoadingPatches, setIsLoadingPatches] = useState(true);
 
-  // Selected sample & execution parameters (Locked 4x scale benchmark)
+  // Sample & inference parameters
   const [selectedSampleId, setSelectedSampleId] = useState('patch_airport_001428.npy');
   const [customFile, setCustomFile] = useState(null);
   const [customPath, setCustomPath] = useState('');
@@ -26,10 +28,23 @@ export default function App() {
 
   const [backendStatus, setBackendStatus] = useState(null);
   const [isInferring, setIsInferring] = useState(false);
+  const [inferError, setInferError] = useState(null);
   const [result, setResult] = useState(null);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
-  // Load real patches from backend
+  // Cmd/Ctrl + E shortcut for Export
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        setIsExportModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Load patches from backend
   const loadPatches = useCallback(async (cat, search) => {
     setIsLoadingPatches(true);
     const data = await inferenceService.getTestPatches(cat, search, 80);
@@ -49,7 +64,7 @@ export default function App() {
     });
   }, [loadPatches]);
 
-  // Refetch patches when category or search changes
+  // Debounced filter/search fetch
   useEffect(() => {
     const timer = setTimeout(() => {
       loadPatches(selectedCategory, searchQuery);
@@ -57,9 +72,10 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [selectedCategory, searchQuery, loadPatches]);
 
-  // Run real inference whenever sample or parameters change
+  // Execute inference
   const executeInference = useCallback(async () => {
     setIsInferring(true);
+    setInferError(null);
     try {
       if (inputMode === 'custom') {
         if (customFile) {
@@ -68,29 +84,28 @@ export default function App() {
         } else if (customPath && customPath.trim()) {
           const res = await inferenceService.runInference({
             patchPath: customPath.trim(),
-            inputMode: 'custom',
             scale: 4.0,
-            colorMode
+            colorMode,
           });
           setResult(res);
         }
       } else {
         const res = await inferenceService.runInference({
           patchPath: selectedSampleId,
-          inputMode: 'curated',
           scale: 4.0,
-          colorMode
+          colorMode,
         });
         setResult(res);
       }
     } catch (e) {
       console.error('Inference error:', e);
+      setInferError(e.message || 'Inference request failed.');
     } finally {
       setIsInferring(false);
     }
   }, [inputMode, customFile, customPath, selectedSampleId, colorMode]);
 
-  // Trigger inference when parameters change
+  // Auto-run inference when selection or composite mode changes
   useEffect(() => {
     if (inputMode === 'curated' && selectedSampleId) {
       executeInference();
@@ -99,28 +114,30 @@ export default function App() {
     }
   }, [inputMode, selectedSampleId, customFile, customPath, colorMode, executeInference]);
 
-  const currentSample = (inputMode === 'custom' && (customFile || customPath)) ? {
-    id: customFile ? customFile.name : customPath,
-    name: customFile ? customFile.name : (customPath.split(/[\\/]/).pop() || customPath)
-  } : (patches.find(s => s.id === selectedSampleId || s.stem === selectedSampleId) || {
-    id: selectedSampleId || 'patch_airport_001428.npy',
-    name: 'Selected Satellite Scene'
-  });
+  const currentSample =
+    inputMode === 'custom' && (customFile || customPath)
+      ? {
+          id: customFile ? customFile.name : customPath,
+          name: customFile ? customFile.name : customPath.split(/[\\/]/).pop() || customPath,
+        }
+      : patches.find((s) => s.id === selectedSampleId || s.stem === selectedSampleId) || {
+          id: selectedSampleId || 'patch_airport_001428.npy',
+          name: 'Selected Satellite Scene',
+        };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-[#08090a] text-[#f7f8f8] overflow-hidden bg-linear-grid">
-      {/* Linear Inspired Top Navigation Header */}
-      <Header 
+    <div className="flex flex-col h-screen w-screen liquid-canvas text-white overflow-hidden p-3 gap-3">
+      {/* Top Floating Liquid Glass Header */}
+      <Header
         backendStatus={backendStatus}
         onOpenExport={() => setIsExportModalOpen(true)}
         activeMode={activeMode}
         setActiveMode={setActiveMode}
       />
 
-      {/* Main Studio Area */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Left Interactive Control Panel */}
-        <SidebarControls 
+      {/* Main Workspace */}
+      <div className="flex flex-1 min-h-0 gap-3 overflow-hidden">
+        <SidebarControls
           inputMode={inputMode}
           setInputMode={setInputMode}
           patches={patches}
@@ -142,61 +159,146 @@ export default function App() {
           isLoadingPatches={isLoadingPatches}
         />
 
-        {/* Center Canvas Viewport */}
-        <main className="flex-1 p-4 overflow-hidden flex flex-col items-center justify-center">
-          {result && (
-            activeMode === 'diff' ? (
-              <DifferenceHeatmap 
-                heatmapImage={result.images.differenceHeatmap}
-                metrics={result.metrics}
-              />
-            ) : activeMode === 'sidebyside' ? (
-              <div className="grid grid-cols-2 gap-4 w-full h-full">
-                <div className="flex flex-col bg-[#0f1011] rounded-xl border border-[#232529] overflow-hidden">
-                  <div className="h-9 border-b border-[#232529] px-3 flex items-center justify-between text-xs font-mono text-[#8a8f98]">
-                    <span>Native Sentinel-2 Input (10m)</span>
-                    <span className="text-[10px] text-[#525660]">{colorMode.toUpperCase()}</span>
+        {/* Center Liquid Glass Viewport */}
+        <main className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
+          {inferError ? (
+            <div className="w-full h-full liquid-glass rounded-2xl flex flex-col items-center justify-center gap-2 p-6 text-center">
+              <span className="text-xs font-medium text-white">Unable to run inference</span>
+              <span className="text-xs text-white/70 font-mono max-w-md">{inferError}</span>
+            </div>
+          ) : !result ? (
+            <div className="w-full h-full liquid-glass rounded-2xl flex flex-col items-center justify-center gap-3 text-white/80">
+              {isInferring ? (
+                <>
+                  <Loader2 className="w-6 h-6 animate-spin text-white" />
+                  <span className="text-xs font-mono">Loading HAT-Light Super-Resolution preview...</span>
+                </>
+              ) : (
+                <>
+                  <Layers className="w-7 h-7 text-white/55" />
+                  <span className="text-xs font-mono text-white/70">
+                    Select a satellite granule or drop a scene to begin
+                  </span>
+                </>
+              )}
+            </div>
+          ) : activeMode === 'diff' ? (
+            <DifferenceHeatmap
+              heatmapImage={result.images.differenceHeatmap}
+              metrics={result.metrics}
+            />
+          ) : activeMode === 'sidebyside' ? (
+            <div className="flex flex-col w-full h-full min-h-0 liquid-glass rounded-2xl overflow-hidden">
+              {/* Shared Telemetry Bar */}
+              <div className="h-12 border-b border-white/[0.12] bg-white/[0.04] px-4 flex items-center justify-between gap-4 shrink-0">
+                <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums">
+                  <Badge variant="solid" className="px-2.5 py-0.5 text-[10px]">
+                    4×
+                  </Badge>
+                  {result.metrics && (
+                    <>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-white/55">PSNR</span>
+                        <span className="text-white font-semibold">{result.metrics.psnr} dB</span>
+                      </div>
+                      <span className="text-white/25">•</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-white/55">SSIM</span>
+                        <span className="text-white font-semibold">{result.metrics.ssim}</span>
+                      </div>
+                      {result.metrics.psnrGain !== undefined && (
+                        <>
+                          <span className="text-white/25">•</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-white/55">Gain</span>
+                            <span className="text-white font-semibold">+{result.metrics.psnrGain} dB</span>
+                          </div>
+                        </>
+                      )}
+                    </>
+                  )}
+                </div>
+                <span className="text-[11px] font-mono text-white/75">
+                  Side-by-Side Comparison · {colorMode.toUpperCase()}
+                </span>
+              </div>
+
+              {/* Dual Framed Comparison */}
+              <div className="grid grid-cols-2 gap-5 flex-1 min-h-0 p-5 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.045)_0%,rgba(6,6,8,0.85)_76%)]">
+                <div className="flex flex-col min-h-0 gap-2.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-white/80 shrink-0 px-1">
+                    <span>Native Sentinel-2 (10m)</span>
+                    <Badge variant="outline" className="font-mono text-[10px]">
+                      {result.metrics?.inputResolution || '128×128'}
+                    </Badge>
                   </div>
-                  <div className="flex-1 p-4 flex items-center justify-center bg-[#0a0b0d]">
-                    <img 
-                      src={result.images.lrInput || result.images.bicubic} 
-                      alt="Native Sentinel-2 Input" 
-                      className="max-h-full object-contain rounded" 
-                    />
+                  <div
+                    className="flex-1 min-h-0 w-full flex items-center justify-center"
+                    style={{ containerType: 'size' }}
+                  >
+                    <div
+                      className="rounded-2xl border border-white/22 overflow-hidden bg-black shadow-[0_20px_50px_-14px_rgba(0,0,0,0.9)]"
+                      style={{
+                        width: 'min(100cqw, 100cqh)',
+                        height: 'min(100cqw, 100cqh)',
+                      }}
+                    >
+                      <img
+                        src={result.images.lrInput || result.images.bicubic}
+                        alt="Native Sentinel-2 Input"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-col bg-[#0f1011] rounded-xl border border-[#232529] overflow-hidden">
-                  <div className="h-9 border-b border-[#232529] px-3 flex items-center justify-between text-xs font-mono text-emerald-400">
-                    <span>2.5m HAT-Light Super-Resolved</span>
-                    <span className="text-[10px] text-emerald-400 font-semibold font-mono">
-                      {result.metrics?.outputResolution || '512x512'}
+
+                <div className="flex flex-col min-h-0 gap-2.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-white shrink-0 px-1">
+                    <span className="flex items-center gap-2 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]" />
+                      HAT-Light SR (2.5m)
                     </span>
+                    <Badge variant="default" className="font-mono text-[10px]">
+                      {result.metrics?.outputResolution || '512×512'}
+                    </Badge>
                   </div>
-                  <div className="flex-1 p-4 flex items-center justify-center bg-[#0a0b0d]">
-                    <img 
-                      src={result.images.superResolved} 
-                      alt="2.5m HAT-Light SR" 
-                      className="max-h-full object-contain rounded" 
-                    />
+                  <div
+                    className="flex-1 min-h-0 w-full flex items-center justify-center"
+                    style={{ containerType: 'size' }}
+                  >
+                    <div
+                      className="rounded-2xl border border-white/38 overflow-hidden bg-black shadow-[0_20px_50px_-14px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.12)]"
+                      style={{
+                        width: 'min(100cqw, 100cqh)',
+                        height: 'min(100cqw, 100cqh)',
+                      }}
+                    >
+                      <img
+                        src={result.images.superResolved}
+                        alt="2.5m HAT-Light SR"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-            ) : (
-              <LinearComparisonSlider 
-                beforeImage={result.images.lrInput || result.images.bicubic}
-                afterImage={result.images.superResolved}
-                beforeLabel={`Native Input (${colorMode.toUpperCase()})`}
-                afterLabel={`HAT-Light SR (${colorMode.toUpperCase()})`}
-                metrics={result.metrics}
-                scale={scale}
-              />
-            )
+            </div>
+          ) : (
+            <LinearComparisonSlider
+              beforeImage={result.images.lrInput || result.images.bicubic}
+              afterImage={result.images.superResolved}
+              beforeLabel={`10m Native (${colorMode.toUpperCase()})`}
+              afterLabel={`2.5m HAT-Light SR (${colorMode.toUpperCase()})`}
+              metrics={result.metrics}
+              scale={scale}
+              isInferring={isInferring}
+            />
           )}
         </main>
       </div>
 
-      {/* Export Dialog Popup */}
-      <ExportModal 
+      {/* Export Dialog */}
+      <ExportModal
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
         currentSample={currentSample}
