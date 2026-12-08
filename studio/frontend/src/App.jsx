@@ -190,7 +190,7 @@ export default function App() {
           ) : activeMode === 'sidebyside' ? (
             <div className="flex flex-col w-full h-full min-h-0 liquid-glass rounded-2xl overflow-hidden">
               {/* Shared Telemetry Bar */}
-              <div className="h-12 border-b border-white/[0.12] bg-white/[0.04] px-4 flex items-center justify-between gap-4 shrink-0">
+              <div className="h-12 border-b border-white/[0.08] bg-[#08080a]/90 px-4 flex items-center justify-between gap-4 shrink-0">
                 <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums">
                   <Badge variant="solid" className="px-2.5 py-0.5 text-[10px]">
                     4×
@@ -224,7 +224,7 @@ export default function App() {
               </div>
 
               {/* Dual Framed Comparison */}
-              <div className="grid grid-cols-2 gap-5 flex-1 min-h-0 p-5 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.045)_0%,rgba(6,6,8,0.85)_76%)]">
+              <div className="grid grid-cols-2 gap-5 flex-1 min-h-0 p-5 bg-[#040405]">
                 <div className="flex flex-col min-h-0 gap-2.5">
                   <div className="flex items-center justify-between text-[11px] font-mono text-white/80 shrink-0 px-1">
                     <span>Native Sentinel-2 (10m)</span>
@@ -237,7 +237,7 @@ export default function App() {
                     style={{ containerType: 'size' }}
                   >
                     <div
-                      className="rounded-2xl border border-white/22 overflow-hidden bg-black shadow-[0_20px_50px_-14px_rgba(0,0,0,0.9)]"
+                      className="rounded-2xl border border-white/14 overflow-hidden bg-black shadow-[0_20px_50px_-14px_rgba(0,0,0,0.95)]"
                       style={{
                         width: 'min(100cqw, 100cqh)',
                         height: 'min(100cqw, 100cqh)',
@@ -255,7 +255,7 @@ export default function App() {
                 <div className="flex flex-col min-h-0 gap-2.5">
                   <div className="flex items-center justify-between text-[11px] font-mono text-white shrink-0 px-1">
                     <span className="flex items-center gap-2 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.6)]" />
                       HAT-Light SR (2.5m)
                     </span>
                     <Badge variant="default" className="font-mono text-[10px]">
@@ -267,7 +267,7 @@ export default function App() {
                     style={{ containerType: 'size' }}
                   >
                     <div
-                      className="rounded-2xl border border-white/38 overflow-hidden bg-black shadow-[0_20px_50px_-14px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.12)]"
+                      className="rounded-2xl border border-white/24 overflow-hidden bg-black shadow-[0_20px_50px_-14px_rgba(0,0,0,0.95)]"
                       style={{
                         width: 'min(100cqw, 100cqh)',
                         height: 'min(100cqw, 100cqh)',

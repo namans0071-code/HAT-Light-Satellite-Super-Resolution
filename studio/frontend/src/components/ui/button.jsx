@@ -4,17 +4,17 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 active:scale-[0.98]',
   {
     variants: {
       variant: {
         default: 'liquid-cta font-semibold',
         glass: 'liquid-pill text-white hover:brightness-110',
         outline:
-          'border border-white/20 bg-white/[0.06] text-white/90 hover:bg-white/[0.12] hover:text-white hover:border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]',
+          'border border-white/14 bg-[#0f0f12] text-white/85 hover:bg-[#17171b] hover:text-white hover:border-white/28 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
         secondary:
-          'bg-white/[0.10] text-white border border-white/18 hover:bg-white/[0.16] hover:border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]',
-        ghost: 'text-white/75 hover:bg-white/[0.10] hover:text-white',
+          'bg-[#131317] text-white border border-white/14 hover:bg-[#1b1b20] hover:border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+        ghost: 'text-white/75 hover:bg-white/[0.07] hover:text-white',
       },
       size: {
         default: 'h-9 px-4 py-2',

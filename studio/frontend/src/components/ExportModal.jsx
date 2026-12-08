@@ -96,8 +96,8 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
                     onClick={() => setFormat(f.id)}
                     className={`py-2.5 px-2 rounded-xl border text-xs font-mono transition-all flex flex-col items-center justify-center gap-0.5 ${
                       active
-                        ? 'border-white/55 bg-gradient-to-b from-white/22 to-white/[0.08] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
-                        : 'liquid-well text-white/75 hover:text-white hover:border-white/30'
+                        ? 'border-white/38 bg-[#18181c] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
+                        : 'liquid-well text-white/75 hover:text-white hover:border-white/25'
                     }`}
                   >
                     <span>{f.label}</span>
@@ -126,8 +126,8 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
                     onClick={() => setBitDepth(opt.id)}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       active
-                        ? 'border-white/55 bg-gradient-to-b from-white/22 to-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
-                        : 'liquid-well text-white/75 hover:text-white hover:border-white/30'
+                        ? 'border-white/38 bg-[#18181c] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
+                        : 'liquid-well text-white/75 hover:text-white hover:border-white/25'
                     }`}
                   >
                     <div className="font-medium text-white">{opt.title}</div>

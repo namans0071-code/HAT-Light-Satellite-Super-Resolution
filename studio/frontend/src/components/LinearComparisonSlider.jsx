@@ -99,7 +99,7 @@ export default function LinearComparisonSlider({
     <TooltipProvider delayDuration={200}>
       <div className="relative w-full h-full flex flex-col liquid-glass rounded-2xl overflow-hidden select-none">
         {/* Top Floating Glass Telemetry & Zoom Bar */}
-        <div className="h-12 border-b border-white/[0.12] bg-white/[0.04] px-4 flex items-center justify-between gap-4 z-20 shrink-0">
+        <div className="h-12 border-b border-white/[0.08] bg-[#08080a]/90 px-4 flex items-center justify-between gap-4 z-20 shrink-0">
           <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums overflow-x-auto">
             <Badge variant="solid" className="px-2.5 py-0.5 text-[10px]">
               {scale.toFixed(0)}×
@@ -204,7 +204,7 @@ export default function LinearComparisonSlider({
         {/* Tightly Framed Image Canvas */}
         <div
           onWheel={handleWheel}
-          className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center p-5 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,rgba(6,6,8,0.85)_76%)]"
+          className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center p-5 bg-[#040405]"
           style={{
             cursor: zoom > 1 ? (isPanning ? 'grabbing' : 'grab') : 'default',
             containerType: 'size',
@@ -214,7 +214,7 @@ export default function LinearComparisonSlider({
           <div
             ref={imageWrapperRef}
             onPointerDown={handlePointerDown}
-            className={`relative rounded-2xl border border-white/28 overflow-hidden bg-black shadow-[0_24px_70px_-12px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.1)] ${
+            className={`relative rounded-2xl border border-white/16 overflow-hidden bg-black shadow-[0_24px_70px_-12px_rgba(0,0,0,0.95)] ${
               isDragging ? 'cursor-ew-resize select-none' : ''
             }`}
             style={{
@@ -257,7 +257,7 @@ export default function LinearComparisonSlider({
             >
               <div className="absolute inset-y-0 -left-4 -right-4 slider-touch-area" />
 
-              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-white/50 via-white to-white/50 shadow-[0_0_18px_rgba(255,255,255,0.85)]" />
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-white/40 via-white to-white/40 shadow-[0_0_8px_rgba(255,255,255,0.35)]" />
 
               <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full liquid-glass-elevated flex items-center justify-center hover:scale-110 active:scale-95 transition-transform text-white">
                 <MoveHorizontal className="w-4 h-4" />
@@ -277,7 +277,7 @@ export default function LinearComparisonSlider({
         </div>
 
         {/* Crisp Bottom Liquid Glass Legend Bar */}
-        <div className="h-10 border-t border-white/[0.12] bg-white/[0.04] px-4 flex items-center justify-between gap-4 text-[11px] font-mono shrink-0">
+        <div className="h-10 border-t border-white/[0.08] bg-[#08080a]/90 px-4 flex items-center justify-between gap-4 text-[11px] font-mono shrink-0">
           <div className="flex items-center gap-2 text-white/80">
             <span className="w-2 h-2 rounded-full border border-white/60" />
             <span>{beforeLabel}</span>

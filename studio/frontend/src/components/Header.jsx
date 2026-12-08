@@ -29,7 +29,7 @@ export default function Header({ backendStatus, onOpenExport, activeMode, setAct
       <header className="h-14 shrink-0 liquid-glass rounded-2xl px-4 flex items-center justify-between gap-3 z-30">
         {/* Brand Identity */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-b from-white/28 to-white/[0.08] border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#121215] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center shrink-0">
             <Layers className="w-4 h-4 text-white" />
           </div>
           <div className="flex items-baseline gap-2 min-w-0">

@@ -106,15 +106,15 @@ export default function MultiFormatDropzone({
         onDrop={handleDrop}
         className={`relative rounded-2xl border border-dashed p-5 transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer group ${
           isDragging
-            ? 'border-white/70 bg-white/[0.14] scale-[0.99]'
+            ? 'border-white/45 bg-[#151519] scale-[0.99]'
             : customFile
-              ? 'border-white/45 bg-white/[0.10] hover:bg-white/[0.13]'
-              : 'border-white/25 bg-white/[0.05] hover:border-white/45 hover:bg-white/[0.08]'
+              ? 'border-white/30 bg-[#111114] hover:bg-[#151519]'
+              : 'border-white/16 bg-[#0b0b0d] hover:border-white/30 hover:bg-[#101013]'
         }`}
       >
         {customFile ? (
           <div className="flex flex-col items-center gap-2 w-full">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-b from-white/30 to-white/10 border border-white/40 flex items-center justify-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]">
+            <div className="w-10 h-10 rounded-full bg-[#16161a] border border-white/25 flex items-center justify-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div className="flex flex-col items-center max-w-full px-2">
@@ -142,7 +142,7 @@ export default function MultiFormatDropzone({
           </div>
         ) : (
           <>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-b from-white/22 to-white/[0.06] border border-white/25 flex items-center justify-center mb-2.5 text-white group-hover:scale-105 transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+            <div className="w-10 h-10 rounded-full bg-[#131317] border border-white/16 flex items-center justify-center mb-2.5 text-white group-hover:scale-105 transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
               <UploadCloud className="w-4 h-4" />
             </div>
             <p className="text-xs font-medium text-white mb-1">

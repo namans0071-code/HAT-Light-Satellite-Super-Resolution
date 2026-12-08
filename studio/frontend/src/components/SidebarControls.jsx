@@ -195,8 +195,8 @@ export default function SidebarControls({
                         onClick={() => setSelectedSampleId(p.id)}
                         className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center gap-2.5 ${
                           isSelected
-                            ? 'border-white/55 bg-gradient-to-r from-white/[0.19] via-white/[0.12] to-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_8px_20px_-8px_rgba(0,0,0,0.65)]'
-                            : 'liquid-well hover:bg-white/[0.09] hover:border-white/25'
+                            ? 'border-white/35 bg-gradient-to-r from-[#17171b] to-[#101013] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_-8px_rgba(0,0,0,0.85)]'
+                            : 'liquid-well hover:bg-[#141418] hover:border-white/20'
                         }`}
                       >
                         <div className="w-11 h-11 rounded-lg bg-black/70 border border-white/20 overflow-hidden shrink-0 flex items-center justify-center">
@@ -280,7 +280,7 @@ export default function SidebarControls({
       </div>
 
       {/* Bottom Scale Strip + Primary CTA */}
-      <div className="p-3.5 pt-3 border-t border-white/[0.10] bg-white/[0.03] flex flex-col gap-2.5 shrink-0">
+      <div className="p-3.5 pt-3 border-t border-white/[0.08] bg-[#070709]/80 flex flex-col gap-2.5 shrink-0">
         <div className="flex items-center justify-between text-[10px] font-mono text-white/70 px-0.5">
           <span>HAT-Light · FiLM 4.0×</span>
           <span className="text-white/90 font-medium">10m → 2.5m GSD</span>
