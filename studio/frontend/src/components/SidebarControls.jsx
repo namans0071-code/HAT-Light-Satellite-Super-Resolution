@@ -20,6 +20,25 @@ import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import MultiFormatDropzone from './MultiFormatDropzone.jsx';
 
+const BIOME_DOT = {
+  all: 'bg-sky-400',
+  military: 'bg-amber-400',
+  airport: 'bg-cyan-400',
+  city: 'bg-indigo-400',
+  vegetation: 'bg-emerald-400',
+  water: 'bg-blue-400',
+  mountain: 'bg-orange-400',
+};
+
+const BIOME_BADGE_STYLE = {
+  military: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
+  airport: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-200',
+  city: 'border-indigo-400/30 bg-indigo-400/10 text-indigo-200',
+  vegetation: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
+  water: 'border-blue-400/30 bg-blue-400/10 text-blue-200',
+  mountain: 'border-orange-400/30 bg-orange-400/10 text-orange-200',
+};
+
 export default function SidebarControls({
   inputMode,
   setInputMode,
@@ -67,15 +86,15 @@ export default function SidebarControls({
   return (
     <aside className="w-[348px] shrink-0 liquid-glass rounded-2xl flex flex-col overflow-hidden">
       {/* Source Switcher */}
-      <div className="p-3.5 pb-3 border-b border-white/[0.10]">
+      <div className="p-3.5 pb-3 border-b border-slate-300/15">
         <Tabs value={inputMode} onValueChange={setInputMode} className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="curated">
-              <Database className="w-3.5 h-3.5" />
+              <Database className="w-3.5 h-3.5 text-sky-300" />
               <span>Curated ({totalCount})</span>
             </TabsTrigger>
             <TabsTrigger value="custom">
-              <UploadCloud className="w-3.5 h-3.5" />
+              <UploadCloud className="w-3.5 h-3.5 text-teal-300" />
               <span>Custom File</span>
             </TabsTrigger>
           </TabsList>
@@ -89,9 +108,9 @@ export default function SidebarControls({
             {/* Biome Filter */}
             <div className="flex flex-col gap-2 shrink-0">
               <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className="text-white/75">Biome Filter</span>
+                <span className="text-slate-300">Biome Filter</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-white/60 tabular-nums">
+                  <span className="text-sky-300/80 tabular-nums">
                     {patches.length} loaded
                   </span>
                   <div className="flex items-center gap-0.5">
@@ -99,7 +118,7 @@ export default function SidebarControls({
                       type="button"
                       onClick={() => stepPatch(-1)}
                       disabled={patches.length === 0}
-                      className="w-5 h-5 rounded-md liquid-well flex items-center justify-center text-white/75 hover:text-white hover:border-white/30 disabled:opacity-35 transition-colors"
+                      className="w-5 h-5 rounded-md liquid-well flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400/45 disabled:opacity-35 transition-colors"
                       title="Previous granule"
                     >
                       <ChevronLeft className="w-3 h-3" />
@@ -108,7 +127,7 @@ export default function SidebarControls({
                       type="button"
                       onClick={() => stepPatch(1)}
                       disabled={patches.length === 0}
-                      className="w-5 h-5 rounded-md liquid-well flex items-center justify-center text-white/75 hover:text-white hover:border-white/30 disabled:opacity-35 transition-colors"
+                      className="w-5 h-5 rounded-md liquid-well flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400/45 disabled:opacity-35 transition-colors"
                       title="Next granule"
                     >
                       <ChevronRight className="w-3 h-3" />
@@ -120,20 +139,22 @@ export default function SidebarControls({
               <div className="flex flex-wrap gap-1.5">
                 {categoryList.map((cat) => {
                   const active = selectedCategory === cat.id;
+                  const dotClass = BIOME_DOT[cat.id] || 'bg-slate-400';
                   return (
                     <button
                       key={cat.id}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-medium transition-all duration-150 flex items-center gap-1 ${
+                      className={`px-2.5 py-1 rounded-full text-[10px] font-medium transition-all duration-150 flex items-center gap-1.5 ${
                         active
-                          ? 'liquid-cta font-semibold'
-                          : 'liquid-well text-white/75 hover:text-white hover:border-white/30'
+                          ? 'liquid-pill text-white font-semibold'
+                          : 'liquid-well text-slate-300 hover:text-white hover:border-slate-300/35'
                       }`}
                     >
+                      <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
                       <span>{cat.label}</span>
                       <span
                         className={`tabular-nums text-[9px] ${
-                          active ? 'text-black/70' : 'text-white/50'
+                          active ? 'text-sky-200' : 'text-slate-400'
                         }`}
                       >
                         {cat.count}
@@ -146,7 +167,7 @@ export default function SidebarControls({
 
             {/* Search Input */}
             <div className="relative shrink-0">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <Input
                 type="text"
                 value={searchQuery}
@@ -158,7 +179,7 @@ export default function SidebarControls({
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/55 hover:text-white transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
                   title="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -183,27 +204,30 @@ export default function SidebarControls({
                     </div>
                   ))
                 ) : patches.length === 0 ? (
-                  <div className="py-10 text-center text-xs text-white/60 font-mono">
+                  <div className="py-10 text-center text-xs text-slate-400 font-mono">
                     No matching granules found.
                   </div>
                 ) : (
                   patches.map((p) => {
                     const isSelected = selectedSampleId === p.id || selectedSampleId === p.stem;
+                    const catKey = (p.category || '').toLowerCase();
+                    const catBadge =
+                      BIOME_BADGE_STYLE[catKey] || 'border-slate-300/20 bg-slate-800/60 text-slate-200';
                     return (
                       <button
                         key={p.id}
                         onClick={() => setSelectedSampleId(p.id)}
                         className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center gap-2.5 ${
                           isSelected
-                            ? 'border-white/35 bg-gradient-to-r from-[#17171b] to-[#101013] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_-8px_rgba(0,0,0,0.85)]'
-                            : 'liquid-well hover:bg-[#141418] hover:border-white/20'
+                            ? 'border-sky-400/55 bg-gradient-to-r from-sky-400/14 via-teal-400/6 to-[#10151e] shadow-[inset_0_1px_0_rgba(186,230,253,0.22),0_6px_16px_-8px_rgba(0,0,0,0.85)]'
+                            : 'liquid-well hover:bg-[#141a24] hover:border-slate-300/30'
                         }`}
                       >
-                        <div className="w-11 h-11 rounded-lg bg-black/70 border border-white/20 overflow-hidden shrink-0 flex items-center justify-center">
+                        <div className="w-11 h-11 rounded-lg bg-black border border-slate-300/25 overflow-hidden shrink-0 flex items-center justify-center">
                           {p.thumbnail ? (
                             <img src={p.thumbnail} alt={p.name} className="w-full h-full object-cover" />
                           ) : (
-                            <span className="text-[9px] font-mono text-white/55">NPY</span>
+                            <span className="text-[9px] font-mono text-slate-400">NPY</span>
                           )}
                         </div>
 
@@ -211,19 +235,21 @@ export default function SidebarControls({
                           <div className="text-xs font-medium text-white truncate flex items-center justify-between gap-1">
                             <span className="truncate">{p.name}</span>
                             {isSelected && (
-                              <span className="w-4 h-4 rounded-full bg-white text-black flex items-center justify-center shrink-0">
-                                <Check className="w-2.5 h-2.5 stroke-[2.75]" />
+                              <span className="w-4 h-4 rounded-full bg-gradient-to-br from-teal-300 to-sky-400 text-[#04131c] flex items-center justify-center shrink-0">
+                                <Check className="w-2.5 h-2.5 stroke-[3]" />
                               </span>
                             )}
                           </div>
-                          <div className="text-[10px] text-white/65 font-mono truncate mt-0.5">
+                          <div className="text-[10px] text-slate-400 font-mono truncate mt-0.5">
                             {p.id}
                           </div>
                           <div className="flex items-center gap-1.5 mt-1">
-                            <Badge variant="outline" className="px-1.5 py-0 text-[9px] font-mono text-white/85">
+                            <span
+                              className={`inline-flex items-center rounded-full border px-1.5 py-0 text-[9px] font-mono ${catBadge}`}
+                            >
                               {p.category}
-                            </Badge>
-                            <span className="text-[9px] font-mono text-white/55">10m → 2.5m</span>
+                            </span>
+                            <span className="text-[9px] font-mono text-emerald-300/80">10m → 2.5m</span>
                           </div>
                         </div>
                       </button>
@@ -253,8 +279,8 @@ export default function SidebarControls({
               onLoadTrigger={onRunInference}
             />
 
-            <div className="rounded-xl liquid-well p-3 text-[11px] text-white/75 leading-relaxed flex items-start gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
+            <div className="rounded-xl liquid-well p-3 text-[11px] text-slate-300 leading-relaxed flex items-start gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0 mt-0.5" />
               <span>
                 Seamless sliding-window tiling (128px window, 32px overlap) engages automatically for large scenes.
               </span>
@@ -262,28 +288,36 @@ export default function SidebarControls({
           </div>
         )}
 
-        <Separator className="shrink-0" />
+        <Separator className="shrink-0 bg-gradient-to-r from-transparent via-slate-300/20 to-transparent" />
 
         {/* Spectral Composite Mode */}
         <div className="flex flex-col gap-2 shrink-0">
           <div className="flex items-center justify-between text-[11px] font-mono">
-            <span className="text-white/75">Spectral Composite</span>
-            <span className="text-white font-medium">{colorMode.toUpperCase()}</span>
+            <span className="text-slate-300">Spectral Composite</span>
+            <span className={colorMode === 'nir' ? 'text-rose-300 font-medium' : 'text-sky-300 font-medium'}>
+              {colorMode.toUpperCase()}
+            </span>
           </div>
           <Tabs value={colorMode} onValueChange={setColorMode} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="rgb">RGB True Color</TabsTrigger>
-              <TabsTrigger value="nir">NIR False Color</TabsTrigger>
+              <TabsTrigger value="rgb">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                <span>RGB True Color</span>
+              </TabsTrigger>
+              <TabsTrigger value="nir">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                <span>NIR False Color</span>
+              </TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
       </div>
 
       {/* Bottom Scale Strip + Primary CTA */}
-      <div className="p-3.5 pt-3 border-t border-white/[0.08] bg-[#070709]/80 flex flex-col gap-2.5 shrink-0">
-        <div className="flex items-center justify-between text-[10px] font-mono text-white/70 px-0.5">
-          <span>HAT-Light · FiLM 4.0×</span>
-          <span className="text-white/90 font-medium">10m → 2.5m GSD</span>
+      <div className="p-3.5 pt-3 border-t border-slate-300/15 bg-[#080b10]/95 flex flex-col gap-2.5 shrink-0">
+        <div className="flex items-center justify-between text-[10px] font-mono px-0.5">
+          <span className="text-slate-400">HAT-Light · FiLM 4.0×</span>
+          <span className="text-emerald-300 font-medium">10m → 2.5m GSD</span>
         </div>
 
         <Button

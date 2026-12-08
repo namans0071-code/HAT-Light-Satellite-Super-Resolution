@@ -98,8 +98,8 @@ export default function LinearComparisonSlider({
   return (
     <TooltipProvider delayDuration={200}>
       <div className="relative w-full h-full flex flex-col liquid-glass rounded-2xl overflow-hidden select-none">
-        {/* Top Floating Glass Telemetry & Zoom Bar */}
-        <div className="h-12 border-b border-white/[0.08] bg-[#08080a]/90 px-4 flex items-center justify-between gap-4 z-20 shrink-0">
+        {/* Top Telemetry & Zoom Bar */}
+        <div className="h-12 border-b border-slate-300/15 bg-[#090d13]/95 px-4 flex items-center justify-between gap-4 z-20 shrink-0">
           <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums overflow-x-auto">
             <Badge variant="solid" className="px-2.5 py-0.5 text-[10px]">
               {scale.toFixed(0)}×
@@ -107,36 +107,36 @@ export default function LinearComparisonSlider({
             {metrics && (
               <>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-white/55">PSNR</span>
+                  <span className="text-slate-400">PSNR</span>
                   <span className="text-white font-semibold">{metrics.psnr} dB</span>
                 </div>
-                <span className="text-white/25">•</span>
+                <span className="text-slate-600">•</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-white/55">SSIM</span>
-                  <span className="text-white font-semibold">{metrics.ssim}</span>
+                  <span className="text-slate-400">SSIM</span>
+                  <span className="text-sky-200 font-semibold">{metrics.ssim}</span>
                 </div>
                 {metrics.psnrGain !== undefined && (
                   <>
-                    <span className="text-white/25">•</span>
+                    <span className="text-slate-600">•</span>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-white/55">Gain</span>
-                      <span className="text-white font-semibold">+{metrics.psnrGain} dB</span>
+                      <span className="text-slate-400">Gain</span>
+                      <span className="text-emerald-300 font-semibold">+{metrics.psnrGain} dB</span>
                     </div>
                   </>
                 )}
                 {metrics.latencyMs !== undefined && (
                   <>
-                    <span className="hidden xl:inline text-white/25">•</span>
+                    <span className="hidden xl:inline text-slate-600">•</span>
                     <div className="hidden xl:flex items-center gap-1.5">
-                      <span className="text-white/55">Latency</span>
-                      <span className="text-white/90">{metrics.latencyMs} ms</span>
+                      <span className="text-slate-400">Latency</span>
+                      <span className="text-slate-200">{metrics.latencyMs} ms</span>
                     </div>
                   </>
                 )}
                 {metrics.outputResolution && (
                   <>
-                    <span className="hidden 2xl:inline text-white/25">•</span>
-                    <span className="hidden 2xl:inline text-white/75">
+                    <span className="hidden 2xl:inline text-slate-600">•</span>
+                    <span className="hidden 2xl:inline text-teal-200/85">
                       {metrics.outputResolution}
                     </span>
                   </>
@@ -167,7 +167,7 @@ export default function LinearComparisonSlider({
               <TooltipContent>Zoom Out</TooltipContent>
             </Tooltip>
 
-            <span className="text-[11px] font-mono text-white/90 tabular-nums min-w-[38px] text-center">
+            <span className="text-[11px] font-mono text-sky-200 tabular-nums min-w-[38px] text-center">
               {zoom.toFixed(1)}×
             </span>
 
@@ -204,7 +204,7 @@ export default function LinearComparisonSlider({
         {/* Tightly Framed Image Canvas */}
         <div
           onWheel={handleWheel}
-          className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center p-5 bg-[#040405]"
+          className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center p-5 bg-[#05070a]"
           style={{
             cursor: zoom > 1 ? (isPanning ? 'grabbing' : 'grab') : 'default',
             containerType: 'size',
@@ -214,7 +214,7 @@ export default function LinearComparisonSlider({
           <div
             ref={imageWrapperRef}
             onPointerDown={handlePointerDown}
-            className={`relative rounded-2xl border border-white/16 overflow-hidden bg-black shadow-[0_24px_70px_-12px_rgba(0,0,0,0.95)] ${
+            className={`relative rounded-2xl border border-slate-300/30 overflow-hidden bg-black shadow-[0_24px_70px_-12px_rgba(0,0,0,0.95),0_0_0_1px_rgba(56,189,248,0.12)] ${
               isDragging ? 'cursor-ew-resize select-none' : ''
             }`}
             style={{
@@ -247,7 +247,7 @@ export default function LinearComparisonSlider({
               />
             </div>
 
-            {/* Specular Divider & Liquid Glass Knob */}
+            {/* Specular Divider & Frosted Orbital Handle */}
             <div
               className="absolute top-0 bottom-0 z-10 slider-handle cursor-ew-resize select-none pointer-events-auto"
               style={{
@@ -257,9 +257,9 @@ export default function LinearComparisonSlider({
             >
               <div className="absolute inset-y-0 -left-4 -right-4 slider-touch-area" />
 
-              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-white/40 via-white to-white/40 shadow-[0_0_8px_rgba(255,255,255,0.35)]" />
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-sky-300/60 via-white to-teal-300/60 shadow-[0_0_10px_rgba(56,189,248,0.55)]" />
 
-              <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full liquid-glass-elevated flex items-center justify-center hover:scale-110 active:scale-95 transition-transform text-white">
+              <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full liquid-glass-elevated border-sky-300/45 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform text-sky-300">
                 <MoveHorizontal className="w-4 h-4" />
               </div>
             </div>
@@ -267,26 +267,26 @@ export default function LinearComparisonSlider({
 
           {/* Subtle Inference Overlay */}
           {isInferring && (
-            <div className="absolute inset-0 z-30 bg-black/45 backdrop-blur-sm flex items-center justify-center pointer-events-none">
-              <div className="liquid-glass-elevated rounded-full px-4 py-2 flex items-center gap-2.5 text-xs text-white">
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <div className="absolute inset-0 z-30 bg-black/50 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+              <div className="liquid-glass-elevated rounded-full px-4 py-2 flex items-center gap-2.5 text-xs text-sky-100">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-300" />
                 <span>Synthesizing 4× output...</span>
               </div>
             </div>
           )}
         </div>
 
-        {/* Crisp Bottom Liquid Glass Legend Bar */}
-        <div className="h-10 border-t border-white/[0.08] bg-[#08080a]/90 px-4 flex items-center justify-between gap-4 text-[11px] font-mono shrink-0">
-          <div className="flex items-center gap-2 text-white/80">
-            <span className="w-2 h-2 rounded-full border border-white/60" />
+        {/* Crisp Bottom Legend Bar */}
+        <div className="h-10 border-t border-slate-300/15 bg-[#090d13]/95 px-4 flex items-center justify-between gap-4 text-[11px] font-mono shrink-0">
+          <div className="flex items-center gap-2 text-slate-300">
+            <span className="w-2 h-2 rounded-full border border-slate-400" />
             <span>{beforeLabel}</span>
           </div>
-          <span className="text-[10px] text-white/45 hidden sm:inline">
+          <span className="text-[10px] text-slate-500 hidden sm:inline">
             Drag divider to compare · Scroll to zoom
           </span>
-          <div className="flex items-center gap-2 text-white font-medium">
-            <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
+          <div className="flex items-center gap-2 text-emerald-300 font-medium">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
             <span>{afterLabel}</span>
           </div>
         </div>

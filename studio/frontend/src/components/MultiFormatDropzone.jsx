@@ -98,7 +98,7 @@ export default function MultiFormatDropzone({
         className="hidden"
       />
 
-      {/* Liquid Glass Drop Target */}
+      {/* Drop Target */}
       <div
         onClick={handleOpenFileDialog}
         onDragOver={handleDragOver}
@@ -106,15 +106,15 @@ export default function MultiFormatDropzone({
         onDrop={handleDrop}
         className={`relative rounded-2xl border border-dashed p-5 transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer group ${
           isDragging
-            ? 'border-white/45 bg-[#151519] scale-[0.99]'
+            ? 'border-sky-400/70 bg-sky-400/12 scale-[0.99]'
             : customFile
-              ? 'border-white/30 bg-[#111114] hover:bg-[#151519]'
-              : 'border-white/16 bg-[#0b0b0d] hover:border-white/30 hover:bg-[#101013]'
+              ? 'border-emerald-400/45 bg-emerald-400/8 hover:bg-emerald-400/12'
+              : 'border-slate-300/25 bg-[#0c1017] hover:border-sky-400/50 hover:bg-[#111722]'
         }`}
       >
         {customFile ? (
           <div className="flex flex-col items-center gap-2 w-full">
-            <div className="w-10 h-10 rounded-full bg-[#16161a] border border-white/25 flex items-center justify-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+            <div className="w-10 h-10 rounded-full bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-[inset_0_1px_0_rgba(167,243,208,0.25)]">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div className="flex flex-col items-center max-w-full px-2">
@@ -126,7 +126,7 @@ export default function MultiFormatDropzone({
                   {getFormatLabel(customFile.name)}
                 </Badge>
                 {customFile.size && (
-                  <span className="text-[10px] font-mono text-white/70 tabular-nums">
+                  <span className="text-[10px] font-mono text-slate-300 tabular-nums">
                     {formatFileSize(customFile.size)}
                   </span>
                 )}
@@ -135,25 +135,25 @@ export default function MultiFormatDropzone({
             <button
               type="button"
               onClick={handleOpenFileDialog}
-              className="mt-1 text-[11px] text-white/80 hover:text-white underline underline-offset-4 transition-colors"
+              className="mt-1 text-[11px] text-sky-300 hover:text-sky-200 underline underline-offset-4 transition-colors"
             >
               Choose another file
             </button>
           </div>
         ) : (
           <>
-            <div className="w-10 h-10 rounded-full bg-[#131317] border border-white/16 flex items-center justify-center mb-2.5 text-white group-hover:scale-105 transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
+            <div className="w-10 h-10 rounded-full bg-sky-400/12 border border-sky-400/35 flex items-center justify-center mb-2.5 text-sky-300 group-hover:scale-105 transition-transform shadow-[inset_0_1px_0_rgba(186,230,253,0.22)]">
               <UploadCloud className="w-4 h-4" />
             </div>
             <p className="text-xs font-medium text-white mb-1">
               Drop scene or click to browse
             </p>
-            <p className="text-[11px] text-white/65 leading-relaxed max-w-[240px]">
+            <p className="text-[11px] text-slate-300/80 leading-relaxed max-w-[240px]">
               Supports multi-band GeoTIFF, uint16 NumPy, JP2, PNG & JPEG.
             </p>
             <div className="flex flex-wrap gap-1.5 mt-3 justify-center">
               {supportedFormats.map((ext) => (
-                <Badge key={ext} variant="outline" className="font-mono text-[10px] px-2 py-0 text-white/80">
+                <Badge key={ext} variant="outline" className="font-mono text-[10px] px-2 py-0 text-slate-200">
                   .{ext}
                 </Badge>
               ))}
@@ -164,8 +164,8 @@ export default function MultiFormatDropzone({
 
       {/* System Path / Picker */}
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-1.5 text-[11px] font-mono text-white/70">
-          <HardDrive className="w-3 h-3 text-white/80" />
+        <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-300">
+          <HardDrive className="w-3 h-3 text-sky-300" />
           <span>File path or local browser</span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -187,7 +187,7 @@ export default function MultiFormatDropzone({
                   setCustomPath('');
                   onFileSelected(null, '');
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
                 title="Clear input"
               >
                 <X className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export default function MultiFormatDropzone({
             className="h-9 px-2.5"
             title="Browse files"
           >
-            <FolderOpen className="w-3.5 h-3.5" />
+            <FolderOpen className="w-3.5 h-3.5 text-amber-300" />
           </Button>
 
           <Button
@@ -211,7 +211,7 @@ export default function MultiFormatDropzone({
             variant="outline"
             size="sm"
             onClick={handleLoadClick}
-            className="h-9 px-3"
+            className="h-9 px-3 border-sky-400/35 text-sky-200 hover:text-white"
           >
             Load
           </Button>

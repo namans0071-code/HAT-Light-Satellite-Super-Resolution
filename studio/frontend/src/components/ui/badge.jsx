@@ -8,13 +8,13 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          'border-white/22 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]',
+          'border-sky-400/35 bg-sky-400/12 text-sky-100 shadow-[inset_0_1px_0_rgba(186,230,253,0.16)]',
         solid:
-          'border-white/80 bg-gradient-to-b from-white to-[#e2e2e8] text-[#050506] font-semibold',
+          'border-sky-200/70 bg-gradient-to-br from-teal-300 to-sky-400 text-[#04131c] font-semibold',
         glass:
-          'border-white/14 bg-[#0f0f12]/90 text-white/90 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+          'border-slate-300/20 bg-[#10151e]/95 text-slate-200 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
         outline:
-          'border-white/14 bg-[#0c0c0e] text-white/75',
+          'border-slate-300/20 bg-[#0c1017] text-slate-300',
       },
     },
     defaultVariants: {

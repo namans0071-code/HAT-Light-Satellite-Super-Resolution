@@ -56,10 +56,10 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Download className="w-4 h-4 text-white" />
+            <Download className="w-4 h-4 text-sky-300" />
             <span>Export Super-Resolved Output</span>
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-slate-400">
             Save 4× synthesized output with preserved radiometric precision.
           </DialogDescription>
         </DialogHeader>
@@ -67,7 +67,7 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
         <div className="flex flex-col gap-4 text-xs pt-1">
           {/* Output Filename */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-mono text-white/75">Output Filename</label>
+            <label className="text-[11px] font-mono text-slate-300">Output Filename</label>
             <Input
               type="text"
               value={filename}
@@ -78,7 +78,7 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
 
           {/* Target Format */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-mono text-white/75">
+            <label className="text-[11px] font-mono text-slate-300">
               Target Format
             </label>
             <div className="grid grid-cols-4 gap-2">
@@ -96,12 +96,12 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
                     onClick={() => setFormat(f.id)}
                     className={`py-2.5 px-2 rounded-xl border text-xs font-mono transition-all flex flex-col items-center justify-center gap-0.5 ${
                       active
-                        ? 'border-white/38 bg-[#18181c] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
-                        : 'liquid-well text-white/75 hover:text-white hover:border-white/25'
+                        ? 'border-sky-400/60 bg-sky-400/14 text-white font-semibold shadow-[inset_0_1px_0_rgba(186,230,253,0.25)]'
+                        : 'liquid-well text-slate-300 hover:text-white hover:border-slate-300/35'
                     }`}
                   >
                     <span>{f.label}</span>
-                    <span className={`text-[9px] ${active ? 'text-white/85' : 'text-white/55'}`}>
+                    <span className={`text-[9px] ${active ? 'text-sky-200' : 'text-slate-400'}`}>
                       .{f.id}
                     </span>
                   </button>
@@ -112,7 +112,7 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
 
           {/* Radiometric Calibration */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-mono text-white/75">Radiometric Calibration</label>
+            <label className="text-[11px] font-mono text-slate-300">Radiometric Calibration</label>
             <div className="grid grid-cols-2 gap-2">
               {[
                 { id: '16-bit', title: '16-bit uint16', desc: 'Scientific BOA reflectance' },
@@ -126,12 +126,14 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
                     onClick={() => setBitDepth(opt.id)}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       active
-                        ? 'border-white/38 bg-[#18181c] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
-                        : 'liquid-well text-white/75 hover:text-white hover:border-white/25'
+                        ? 'border-emerald-400/55 bg-emerald-400/12 text-white shadow-[inset_0_1px_0_rgba(167,243,208,0.22)]'
+                        : 'liquid-well text-slate-300 hover:text-white hover:border-slate-300/35'
                     }`}
                   >
-                    <div className="font-medium text-white">{opt.title}</div>
-                    <div className="text-[10px] text-white/65 mt-0.5">{opt.desc}</div>
+                    <div className={`font-medium ${active ? 'text-emerald-200' : 'text-white'}`}>
+                      {opt.title}
+                    </div>
+                    <div className="text-[10px] text-slate-400 mt-0.5">{opt.desc}</div>
                   </button>
                 );
               })}
@@ -140,7 +142,7 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
 
           {/* Destination Directory */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-mono text-white/75">Destination Directory</label>
+            <label className="text-[11px] font-mono text-slate-300">Destination Directory</label>
             <Input
               type="text"
               value={exportPath}
@@ -150,14 +152,14 @@ export default function ExportModal({ isOpen, onClose, currentSample, scale = 4.
           </div>
 
           {successNotice && (
-            <div className="p-2.5 rounded-xl bg-white/[0.12] border border-white/35 text-white flex items-center gap-2 text-[11px]">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <div className="p-2.5 rounded-xl bg-emerald-400/12 border border-emerald-400/40 text-emerald-200 flex items-center gap-2 text-[11px]">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-300" />
               <span className="truncate">{successNotice}</span>
             </div>
           )}
 
           {errorNotice && (
-            <div className="p-2.5 rounded-xl bg-white/[0.08] border border-white/30 text-white/90 text-[11px]">
+            <div className="p-2.5 rounded-xl bg-rose-500/12 border border-rose-400/40 text-rose-200 text-[11px]">
               {errorNotice}
             </div>
           )}

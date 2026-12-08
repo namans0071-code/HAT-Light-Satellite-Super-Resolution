@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 240 10% 2%;
-    --foreground: 0 0% 100%;
-    --card: 240 8% 4%;
-    --card-foreground: 0 0% 100%;
-    --popover: 240 8% 5%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 240 10% 3%;
-    --secondary: 240 6% 7%;
-    --secondary-foreground: 0 0% 94%;
-    --muted: 240 6% 6%;
-    --muted-foreground: 0 0% 62%;
-    --accent: 240 6% 10%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 0% 92%;
-    --destructive-foreground: 0 0% 5%;
-    --border: 0 0% 100% / 0.11;
-    --input: 0 0% 100% / 0.13;
-    --ring: 0 0% 100% / 0.35;
+    --background: 216 28% 3%;
+    --foreground: 210 40% 98%;
+    --card: 216 24% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 216 24% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 60%;
+    --primary-foreground: 210 50% 6%;
+    --secondary: 216 20% 10%;
+    --secondary-foreground: 210 30% 94%;
+    --muted: 216 18% 9%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 216 20% 13%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 212 35% 75% / 0.16;
+    --input: 212 35% 75% / 0.18;
+    --ring: 199 89% 60% / 0.45;
     --radius: 0.875rem;
   }
 
@@ -31,8 +31,8 @@
   }
 
   body {
-    background-color: #040405;
-    color: #ffffff;
+    background-color: #06080b;
+    color: #f8fafc;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
     letter-spacing: -0.015em;
     -webkit-font-smoothing: antialiased;
@@ -41,40 +41,39 @@
 }
 
 @layer components {
-  /* True Matte Obsidian Base with Subtle Restrained Top Sheen */
+  /* Deep Matte Orbital Obsidian Base — Subtle Horizon Accent, Zero Milky Spread */
   .liquid-canvas {
-    background-color: #040405;
+    background-color: #06080b;
     background-image:
-      radial-gradient(ellipse 60% 30% at 50% 0%, rgba(255, 255, 255, 0.032) 0%, transparent 70%);
+      radial-gradient(ellipse 65% 28% at 50% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 72%),
+      radial-gradient(ellipse 40% 24% at 15% 100%, rgba(45, 212, 191, 0.03) 0%, transparent 70%);
   }
 
-  /* Matte Dark Liquid Glass Panel — Tight Specular Rim, Minimal White Spread */
+  /* Matte Architectural Dark Panel with Crisp Visible Edge Contrast */
   .liquid-glass {
     background: linear-gradient(
-      165deg,
-      rgba(255, 255, 255, 0.028) 0%,
-      rgba(255, 255, 255, 0.006) 45%,
-      rgba(255, 255, 255, 0.014) 100%
+      170deg,
+      rgba(16, 21, 29, 0.94) 0%,
+      rgba(10, 13, 18, 0.96) 100%
     );
-    background-color: rgba(10, 10, 12, 0.90);
-    backdrop-filter: blur(22px) saturate(120%);
-    -webkit-backdrop-filter: blur(22px) saturate(120%);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border: 1px solid rgba(186, 212, 238, 0.18);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.13),
-      0 20px 44px -18px rgba(0, 0, 0, 0.94);
+      inset 0 1px 0 rgba(218, 236, 255, 0.16),
+      0 20px 44px -18px rgba(0, 0, 0, 0.92);
   }
 
   /* Matte Recessed Well (Inputs, List Cards, Track Backgrounds) */
   .liquid-well {
     background: linear-gradient(
       180deg,
-      rgba(18, 18, 21, 0.92) 0%,
-      rgba(12, 12, 14, 0.96) 100%
+      rgba(17, 22, 30, 0.94) 0%,
+      rgba(12, 16, 22, 0.98) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(180, 206, 232, 0.15);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      inset 0 1px 0 rgba(210, 230, 255, 0.06),
       0 2px 8px rgba(0, 0, 0, 0.45);
   }
 
@@ -82,50 +81,50 @@
   .liquid-glass-elevated {
     background: linear-gradient(
       165deg,
-      rgba(20, 20, 23, 0.95) 0%,
-      rgba(10, 10, 12, 0.98) 100%
+      rgba(20, 26, 35, 0.96) 0%,
+      rgba(11, 14, 20, 0.98) 100%
     );
-    backdrop-filter: blur(28px) saturate(130%);
-    -webkit-backdrop-filter: blur(28px) saturate(130%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid rgba(186, 214, 242, 0.24);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 1px 0 rgba(220, 238, 255, 0.2),
       0 28px 64px -16px rgba(0, 0, 0, 0.96);
   }
 
-  /* Restrained Specular Liquid Pill */
+  /* Restrained Orbital Active Pill */
   .liquid-pill {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.04) 100%
+      rgba(56, 189, 248, 0.18) 0%,
+      rgba(45, 212, 191, 0.08) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(56, 189, 248, 0.42);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.24),
-      0 4px 12px -4px rgba(0, 0, 0, 0.65);
+      inset 0 1px 0 rgba(186, 230, 253, 0.28),
+      0 4px 12px -4px rgba(0, 0, 0, 0.6);
   }
 
-  /* Crisp Pure White Contrast Primary Button (Toned-down Shadow Spread) */
+  /* Earth-Observation Primary Action (Teal -> Sky Gradient, Crisp Dark Ink) */
   .liquid-cta {
-    background: linear-gradient(180deg, #ffffff 0%, #e4e4ea 100%);
-    color: #050506;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, #5eead4 0%, #38bdf8 100%);
+    color: #04131c;
+    border: 1px solid rgba(186, 230, 253, 0.65);
     box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 6px 16px -6px rgba(255, 255, 255, 0.14);
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 6px 18px -6px rgba(56, 189, 248, 0.35);
   }
 
   .liquid-cta:hover:not(:disabled) {
-    background: linear-gradient(180deg, #ffffff 0%, #f0f0f5 100%);
+    background: linear-gradient(135deg, #99f6e4 0%, #7dd3fc 100%);
     box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 8px 20px -6px rgba(255, 255, 255, 0.20);
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 8px 22px -6px rgba(56, 189, 248, 0.45);
   }
 
-  /* White Gradient Text Utility */
+  /* Atmospheric Ice-White Gradient Title */
   .text-white-gradient {
-    background: linear-gradient(180deg, #ffffff 15%, rgba(255, 255, 255, 0.78) 100%);
+    background: linear-gradient(180deg, #ffffff 20%, #bae6fd 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -138,7 +137,7 @@
   }
 }
 
-/* Crisp Monochrome Scrollbars */
+/* Crisp Scrollbars */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -149,10 +148,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(148, 163, 184, 0.24);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(56, 189, 248, 0.42);
 }
